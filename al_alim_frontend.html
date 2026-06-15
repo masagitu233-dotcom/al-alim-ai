@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Al-Alim AI — Khutbah & Pustaka</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  
+  <!-- Font untuk teks Arab dan Latin -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .font-arabic { font-family: 'Amiri', serif; }
+    
+    /* Kustomisasi Scrollbar agar elegan */
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background-color: rgba(16, 185, 129, 0.3); border-radius: 10px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover { background-color: rgba(16, 185, 129, 0.6); }
+    textarea:focus { outline: none; box-shadow: none; }
+
+    /* Styling untuk Markdown */
+    .prose p { margin-bottom: 0.75em; line-height: 1.6; }
+    .prose strong { font-weight: 700; color: #064e3b; }
+    .prose ul { list-style-type: disc; margin-left: 1.5em; margin-bottom: 0.75em; }
+    .prose ol { list-style-type: decimal; margin-left: 1.5em; margin-bottom: 0.75em; }
+    .prose blockquote { border-left: 4px solid #10b981; padding-left: 1em; color: #4b5563; font-style: italic; }
+  </style>
+</head>
+<body class="h-full bg-slate-50 text-slate-800 flex flex-col">
+
+  <header class="sticky top-0 z-40 bg-white border-b border-emerald-100 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <!-- Tombol Menu 3 Garis -->
+        <button id="sidebarToggle" class="p-2 rounded-lg hover:bg-slate-100 text-slate-600 transition" title="Menu Navigasi & Fitur">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+        
+        <div class="flex items-center space-x-2.5">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center shadow-md">
+            <i data-lucide="book-open" class="text-white w-5 h-5"></i>
+          </div>
+          <div>
+            <h1 class="text-lg font-bold bg-gradient-to-r from-emerald-800 to-teal-600 bg-clip-text text-transparent leading-tight">Al-Alim AI</h1>
+            <p class="text-[10px] font-medium text-slate-500 flex items-center">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block mr-1.5 animate-pulse"></span>
+              Server Backend (Port 3000)
+            </p>
+          </div>
+        </div>
+      </div>
+      <button id="newChatBtn" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-sm font-semibold shadow-sm transition flex items-center space-x-1">
+        <i data-lucide="message-square-plus" class="w-4 h-4"></i>
+        <span class="hidden sm:inline">Diskusi Baru</span>
+      </button>
+    </div>
+  </header>
+
+  <div id="sidebarBackdrop" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300"></div>
+  <aside id="sidebar" class="fixed top-0 left-0 z-50 h-full w-80 max-w-[85vw] bg-white shadow-2xl flex flex-col transform -translate-x-full transition-transform duration-300 ease-in-out">
+    <div class="p-5 flex flex-col h-full overflow-hidden">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
+        <h2 class="font-bold text-slate-800 flex items-center text-lg">
+          <i data-lucide="compass" class="w-5 h-5 mr-2 text-emerald-600"></i> Fitur & Navigasi
+        </h2>
+        <button id="closeSidebarBtn" class="p-1.5 rounded-full hover:bg-rose-50 text-slate-400 hover:text-rose-500 transition"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      
+      <div class="flex-1 overflow-y-auto space-y-6 pr-1 custom-scrollbar">
+        
+        <!-- Bagian Portal Baca Kitab Web -->
+        <div class="bg-amber-50 p-3 rounded-xl border border-amber-100">
+          <h3 class="text-xs font-bold text-amber-800 uppercase mb-3 flex items-center tracking-wider">
+            <i data-lucide="library" class="w-4 h-4 mr-1.5"></i> Baca Kitab Turats
+          </h3>
+          <div class="space-y-2">
+            <a href="https://shamela.ws" target="_blank" rel="noopener noreferrer" class="group p-2.5 bg-white rounded-lg text-slate-700 text-xs font-bold hover:bg-amber-500 hover:text-white border border-amber-200 flex items-center justify-between transition shadow-sm">
+              <span class="flex items-center"><i data-lucide="scroll-text" class="w-3.5 h-3.5 mr-2 text-amber-600 group-hover:text-white"></i> Maktabah Syamela</span>
+              <i data-lucide="external-link" class="w-3 h-3 opacity-50 group-hover:opacity-100"></i>
+            </a>
+            <a href="https://waqfeya.net" target="_blank" rel="noopener noreferrer" class="group p-2.5 bg-white rounded-lg text-slate-700 text-xs font-bold hover:bg-emerald-600 hover:text-white border border-slate-200 flex items-center justify-between transition shadow-sm">
+              <span class="flex items-center"><i data-lucide="book-down" class="w-3.5 h-3.5 mr-2 text-emerald-600 group-hover:text-white"></i> Waqfeya (PDF)</span>
+              <i data-lucide="external-link" class="w-3 h-3 opacity-50 group-hover:opacity-100"></i>
+            </a>
+            <a href="https://ketabonline.com" target="_blank" rel="noopener noreferrer" class="group p-2.5 bg-white rounded-lg text-slate-700 text-xs font-bold hover:bg-teal-600 hover:text-white border border-slate-200 flex items-center justify-between transition shadow-sm">
+              <span class="flex items-center"><i data-lucide="globe" class="w-3.5 h-3.5 mr-2 text-teal-600 group-hover:text-white"></i> Ketab Online</span>
+              <i data-lucide="external-link" class="w-3 h-3 opacity-50 group-hover:opacity-100"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Bagian Topik Prompts -->
+        <div>
+          <h3 class="text-xs font-bold text-emerald-700 uppercase mb-3 flex items-center tracking-wider">
+            <i data-lucide="list-tree" class="w-4 h-4 mr-1.5"></i> Kategori Bahasan AI
+          </h3>
+          <div id="sidebarCategories" class="grid grid-cols-1 gap-1.5">
+            <!-- Akan diisi otomatis oleh JavaScript -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 flex flex-col justify-between">
+    <div id="chatContainer" class="flex-1 bg-white rounded-2xl border border-emerald-100 shadow-sm p-4 md:p-6 overflow-y-auto min-h-[400px] max-h-[65vh] flex flex-col space-y-6 mb-4 custom-scrollbar">
+      <!-- Gelembung obrolan akan muncul di sini -->
+    </div>
+
+    <div class="space-y-3 shrink-0">
+      <div class="flex items-center justify-between bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+        <label class="flex items-center space-x-2 cursor-pointer group select-none">
+          <div class="relative">
+            <input type="checkbox" id="syamelaModeCheck" class="sr-only">
+            <div class="block bg-slate-300 w-10 h-6 rounded-full transition-colors duration-300 group-hover:bg-slate-400 peer-checked:bg-amber-500"></div>
+            <div class="dot absolute left-1 top-1 bg-white w-4 h-4 rounded-full transition-transform duration-300"></div>
+          </div>
+          <span class="text-xs font-bold text-slate-700 flex items-center">
+            <i data-lucide="scroll" class="w-3.5 h-3.5 mr-1.5 text-amber-600"></i> Mode Rujukan Syamela
+          </span>
+        </label>
+        <span class="text-[10px] text-slate-400 italic hidden sm:block">Perintah khusus mencari teks arab asli dari kitab.</span>
+      </div>
+
+      <form id="chatForm" class="relative">
+        <div class="relative flex items-center bg-white border-2 border-emerald-100 rounded-2xl shadow-sm focus-within:border-emerald-500 transition-colors duration-300">
+          <textarea
+            id="chatInput"
+            placeholder="Tanyakan masalah fiqh, bahasa arab, atau minta buatkan draf khutbah jumat..."
+            class="w-full bg-transparent border-0 p-4 pr-16 text-sm text-slate-800 placeholder-slate-400 resize-none max-h-[140px] min-h-[60px] custom-scrollbar"
+            rows="1"
+          ></textarea>
+          <button id="submitBtn" type="submit" disabled class="absolute right-3 bottom-3 p-2.5 rounded-xl bg-slate-100 text-slate-400 cursor-not-allowed transition transform active:scale-95">
+            <i data-lucide="send" class="w-4.5 h-4.5"></i>
+          </button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    // Konfigurasi Kategori Sesuai Permintaan
+    const ISLAMIC_CATEGORIES = [
+      { id: 'khutbah', name: 'Buat Khutbah / Ceramah', icon: 'mic', prompt: 'Buatkan draf naskah khutbah jumat/ceramah yang sangat sistematis (pembukaan, isi, kesimpulan, doa) dan menyentuh hati dengan tema: ' },
+      { id: 'fiqh', name: 'Fiqh & Syariah', icon: 'scale', prompt: 'Bagaimana penjelasan hukum fiqh secara komprehensif mengenai: ' },
+      { id: 'aqidah', name: 'Aqidah & Tauhid', icon: 'shield-alert', prompt: 'Jelaskan pemahaman aqidah ahlussunnah wal jamaah terkait: ' },
+      { id: 'hadits', name: 'Hadits & Sunnah', icon: 'book-marked', prompt: 'Tolong jelaskan status keshahihan dan syarah (penjelasan) hadits tentang: ' },
+      { id: 'sejarah', name: 'Sejarah & Tarikh', icon: 'hourglass', prompt: 'Tolong kisahkan riwayat sejarah Islam yang bersumber dari riwayat shahih mengenai: ' },
+      { id: 'mantiq', name: 'Mantiq & Filsafat', icon: 'brain-circuit', prompt: 'Tolong jelaskan secara komprehensif dari sudut pandang ilmu Mantiq dan Filsafat Islam mengenai: ' },
+      { id: 'kalam', name: 'Ilmu Kalam', icon: 'message-circle', prompt: 'Bagaimana perdebatan dan pandangan ilmu Kalam (teologi Islam) terkait: ' },
+      { id: 'bahasa', name: 'Nahwu, Sharaf, Balaghah', icon: 'languages', prompt: 'Tolong analisis dan jelaskan dari segi tata Bahasa Arab (Nahwu, Sharaf, dan Balaghah) mengenai kalimat/lafadz: ' }
+    ];
+
+    let messages = [];
+    let isSyamelaMode = false;
+    let isLoading = false;
+
+    // DOM Elements
+    const chatContainer = document.getElementById('chatContainer');
+    const chatInput = document.getElementById('chatInput');
+    const chatForm = document.getElementById('chatForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const syamelaModeCheck = document.getElementById('syamelaModeCheck');
+
+    // Menginisialisasi Ikon Lucide
+    lucide.createIcons();
+
+    document.getElementById('sidebarToggle').onclick = () => {
+        document.getElementById('sidebarBackdrop').classList.remove('hidden');
+        setTimeout(() => document.getElementById('sidebarBackdrop').classList.add('opacity-100'), 10);
+        document.getElementById('sidebar').classList.remove('-translate-x-full');
+    };
+    
+    const closeSidebar = () => {
+        document.getElementById('sidebarBackdrop').classList.remove('opacity-100');
+        setTimeout(() => document.getElementById('sidebarBackdrop').classList.add('hidden'), 300);
+        document.getElementById('sidebar').classList.add('-translate-x-full');
+    };
+    document.getElementById('closeSidebarBtn').onclick = closeSidebar;
+    document.getElementById('sidebarBackdrop').onclick = closeSidebar;
+
+    // Render Kategori ke Sidebar
+    const sidebarCatContainer = document.getElementById('sidebarCategories');
+    ISLAMIC_CATEGORIES.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.className = "w-full text-left px-3 py-2.5 text-xs font-semibold text-slate-700 bg-white hover:bg-emerald-50 hover:text-emerald-700 rounded-lg transition border border-slate-100 hover:border-emerald-200 flex items-center shadow-sm";
+        btn.innerHTML = `<i data-lucide="${cat.icon}" class="w-4 h-4 mr-2 text-emerald-600"></i> ${cat.name}`;
+        btn.onclick = () => {
+            chatInput.value = cat.prompt;
+            chatInput.focus();
+            handleInput();
+            closeSidebar();
+        };
+        sidebarCatContainer.appendChild(btn);
+    });
+
+    syamelaModeCheck.addEventListener('change', (e) => {
+        isSyamelaMode = e.target.checked;
+        const dot = e.target.nextElementSibling.nextElementSibling;
+        const bg = e.target.nextElementSibling;
+        if(isSyamelaMode) {
+            dot.style.transform = 'translateX(100%)';
+            bg.classList.replace('bg-slate-300', 'bg-amber-500');
+            chatInput.placeholder = "Cari kitab, pengarang, atau matan arab... (Syamela Mode)";
+        } else {
+            dot.style.transform = 'translateX(0)';
+            bg.classList.replace('bg-amber-500', 'bg-slate-300');
+            chatInput.placeholder = "Tanyakan masalah fiqh, bahasa arab, atau minta buatkan draf khutbah jumat...";
+        }
+    });
+
+    function handleInput() {
+        chatInput.style.height = 'auto';
+        chatInput.style.height = (chatInput.scrollHeight) + 'px';
+        
+        if(chatInput.value.trim()) {
+            submitBtn.removeAttribute('disabled');
+            submitBtn.className = "absolute right-3 bottom-3 p-2.5 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 shadow-md transition transform active:scale-95";
+        } else {
+            submitBtn.setAttribute('disabled', 'true');
+            submitBtn.className = "absolute right-3 bottom-3 p-2.5 rounded-xl bg-slate-100 text-slate-400 cursor-not-allowed transition";
+        }
+    }
+    chatInput.addEventListener('input', handleInput);
+    chatInput.addEventListener('keydown', e => { 
+      if(e.key === 'Enter' && !e.shiftKey) { 
+        e.preventDefault(); 
+        handleFormSubmit(); 
+      } 
+    });
+    document.getElementById('newChatBtn').addEventListener('click', () => { messages=[]; resetChat(); });
+
+    function extractKitabQuotes(text) {
+        if(!text) return '';
+        // Ubah tag XML dari respons AI menjadi elemen HTML yang indah
+        const regex = /<kitab_quote>([\s\S]*?)<\/kitab_quote>/g;
+        return text.replace(regex, (match, inner) => {
+            const extract = tag => (inner.match(new RegExp(`<${tag}>([\\s\\S]*?)<\\/${tag}>`)) || [])[1] || '';
+            const t = extract('title'), a = extract('author'), ar = extract('arabic'), tr = extract('translation'), r = extract('reference');
+            
+            // Buat tautan pencarian instan ke Syamela berdasarkan nama kitab
+            const searchLink = t ? `https://shamela.ws/search?q=${encodeURIComponent(t)}` : '#';
+
+            return `
+            <div class="my-5 bg-gradient-to-br from-amber-50 to-orange-50/50 border-l-4 border-amber-600 rounded-r-2xl p-5 shadow-sm relative text-slate-800 overflow-hidden">
+                <i data-lucide="scroll" class="absolute right-[-20px] bottom-[-20px] w-32 h-32 text-amber-900 opacity-5 pointer-events-none"></i>
+                <div class="relative z-10">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="text-amber-900 font-bold text-[10px] uppercase tracking-widest flex items-center">
+                            <i data-lucide="book-open-check" class="w-4 h-4 mr-1.5"></i> Kutipan Kitab Turats
+                        </div>
+                        ${t ? `<a href="${searchLink}" target="_blank" title="Cari di Syamela" class="text-amber-700 hover:text-amber-900 bg-amber-100/50 p-1.5 rounded-lg transition"><i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>` : ''}
+                    </div>
+                    
+                    ${t ? `<div class="font-arabic text-xl font-bold text-amber-950 mb-1">كتاب: ${t}</div>` : ''}
+                    ${a ? `<div class="text-xs text-slate-600 font-medium mb-4">Pengarang: ${a}</div>` : ''}
+                    
+                    ${ar ? `<div class="bg-white/80 p-4 rounded-xl border border-amber-200 my-4 text-right shadow-sm" dir="rtl">
+                        <p class="text-2xl font-arabic text-slate-900 leading-loose">${ar}</p>
+                    </div>` : ''}
+                    
+                    ${tr ? `<div class="text-sm bg-amber-100/30 p-3 rounded-lg border border-amber-100/50 italic text-slate-700 leading-relaxed">
+                        <strong class="text-[10px] uppercase not-italic block mb-1 text-amber-800 tracking-wider">Terjemahan:</strong>
+                        "${tr}"
+                    </div>` : ''}
+                    
+                    ${r ? `<div class="text-right text-[11px] font-bold text-amber-700/80 mt-3 pt-2 border-t border-amber-200/50">Referensi: ${r}</div>` : ''}
+                </div>
+            </div>`;
+        });
+    }
+
+    function renderMessages() {
+        chatContainer.innerHTML = '';
+        
+        messages.forEach(msg => {
+            const isU = msg.role === 'user';
+            const bubbleWrapper = document.createElement('div');
+            bubbleWrapper.className = `flex w-full ${isU ? 'justify-end' : 'justify-start'}`;
+            
+            let contentHTML = msg.text;
+            
+            if(!isU && !msg.isError) {
+                // Pisahkan tag <kitab_quote> agar tidak dirusak oleh Markdown parser
+                const segments = [];
+                const regex = /<kitab_quote>[\s\S]*?<\/kitab_quote>/g;
+                let lastIdx = 0;
+                let match;
+                
+                while ((match = regex.exec(contentHTML)) !== null) {
+                    if (match.index > lastIdx) segments.push({ type: 'text', content: contentHTML.substring(lastIdx, match.index) });
+                    segments.push({ type: 'quote', content: match[0] });
+                    lastIdx = regex.lastIndex;
+                }
+                if (lastIdx < contentHTML.length) segments.push({ type: 'text', content: contentHTML.substring(lastIdx) });
+
+                // Render Markdown untuk teks biasa, gunakan extractKitabQuotes untuk tag kitab
+                contentHTML = segments.map(seg => {
+                    if(seg.type === 'text') {
+                        return `<div class="prose prose-sm max-w-none text-slate-800">${marked.parse(seg.content)}</div>`;
+                    } else {
+                        return extractKitabQuotes(seg.content);
+                    }
+                }).join('');
+                
+            } else if (!isU && msg.isError) {
+                contentHTML = `<div class="text-rose-600 font-medium flex items-start"><i data-lucide="alert-circle" class="w-5 h-5 mr-2 shrink-0 mt-0.5"></i> <span>${msg.text}</span></div>`;
+            } else {
+               contentHTML = `<p class="whitespace-pre-wrap leading-relaxed">${msg.text}</p>`;
+            }
+
+            // Desain Gelembung Chat
+            bubbleWrapper.innerHTML = `
+                <div class="max-w-[85%] rounded-2xl p-4 shadow-sm relative ${isU ? 'bg-emerald-600 text-white rounded-br-none' : 'bg-slate-50 border border-slate-200 text-slate-800 rounded-bl-none'}">
+                    <div class="text-[10px] font-bold tracking-widest uppercase opacity-75 mb-2 flex items-center border-b ${isU ? 'border-emerald-500' : 'border-slate-200'} pb-1.5">
+                        ${isU ? 'Anda' : (msg.isSyamelaQuery ? '<i data-lucide="scroll" class="w-3.5 h-3.5 mr-1 text-amber-600"></i> Syamela AI Turats' : '<i data-lucide="cpu" class="w-3.5 h-3.5 mr-1 text-emerald-600"></i> Al-Alim AI')}
+                    </div>
+                    
+                    <div class="text-sm leading-relaxed">${contentHTML}</div>
+                    
+                    ${msg.sources && msg.sources.length > 0 ? `
+                        <div class="mt-4 pt-3 border-t border-slate-200">
+                            <span class="text-[9px] font-bold text-slate-400 uppercase tracking-wider block mb-1.5 flex items-center">
+                                <i data-lucide="globe" class="w-3 h-3 mr-1"></i> Rujukan Tautan Eksternal:
+                            </span>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${msg.sources.map(s => `<a href="${s.uri}" target="_blank" rel="noopener noreferrer" class="text-[10px] bg-white border border-slate-200 text-emerald-700 px-2.5 py-1 rounded-md hover:bg-emerald-50 hover:border-emerald-200 truncate max-w-[220px] transition shadow-sm flex items-center"><span class="truncate">${s.title || "Tautan Referensi"}</span> <i data-lucide="chevron-right" class="w-3 h-3 ml-1 shrink-0 opacity-50"></i></a>`).join('')}
+                            </div>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+            chatContainer.appendChild(bubbleWrapper);
+        });
+        
+        lucide.createIcons();
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
+
+    async function handleFormSubmit() {
+        const text = chatInput.value.trim();
+        if(!text || isLoading) return;
+        
+        chatInput.value = ''; 
+        chatInput.style.height = 'auto';
+        handleInput();
+        
+        messages.push({ role: 'user', text: text });
+        renderMessages();
+
+        isLoading = true;
+        // Animasi Loading
+        chatContainer.insertAdjacentHTML('beforeend', `
+            <div id="loader" class="flex w-full justify-start">
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl rounded-bl-none p-4 shadow-sm flex items-center space-x-3">
+                    <div class="flex space-x-1.5">
+                        <div class="w-2 h-2 bg-emerald-500 rounded-full animate-bounce" style="animation-delay: 0ms"></div>
+                        <div class="w-2 h-2 bg-emerald-500 rounded-full animate-bounce" style="animation-delay: 150ms"></div>
+                        <div class="w-2 h-2 bg-emerald-500 rounded-full animate-bounce" style="animation-delay: 300ms"></div>
+                    </div>
+                    <span class="text-xs text-slate-500 font-medium">Al-Alim sedang menyusun jawaban...</span>
+                </div>
+            </div>
+        `);
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+
+        try {
+            // MENGHUBUNGI SERVER NODE.JS LOKAL KITA
+            const response = await fetch('http://localhost:3000/api/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ 
+                    userText: text, 
+                    chatHistory: messages.slice(1, -1), // Kirim history kecuali pesan welcome dan pesan baru
+                    isSyamelaMode 
+                })
+            });
+
+            if (!response.ok) {
+                throw new Error(`Gagal terhubung ke Server. Pastikan terminal "node server.js" sedang menyala.`);
+            }
+            
+            const data = await response.json();
+            messages.push({ role: 'model', text: data.text, sources: data.sources, isSyamelaQuery: isSyamelaMode });
+            
+        } catch (error) {
+            console.error("Fetch Error:", error);
+            messages.push({ role: 'model', text: error.message, isError: true });
+        } finally {
+            isLoading = false;
+            const loaderEl = document.getElementById('loader');
+            if(loaderEl) loaderEl.remove();
+            renderMessages();
+        }
+    }
+
+    chatForm.addEventListener('submit', (e) => { e.preventDefault(); handleFormSubmit(); });
+
+    // Pesan Pembuka
+    function resetChat() {
+        messages = [{ 
+            role: 'model', 
+            text: "### Assalamualaikum, Selamat Datang di Al-Alim AI!\n\nAntarmuka *Frontend* berhasil dimuat. Jika Anda sudah menjalankan file `server.js` di terminal, sistem ini siap digunakan.\n\n**Fitur Utama:**\n1. Meminta AI menyusun **Naskah Khutbah/Ceramah**.\n2. Membahas Ilmu Fiqh, Sejarah, Mantiq, Filsafat, Kalam, hingga Bahasa Arab.\n3. Menelusuri kutipan langsung dari kitab klasik melalui **Mode Syamela**.\n\n*Gunakan menu di pojok kiri atas untuk menjelajahi portal baca kitab.*" 
+        }];
+        renderMessages();
+    }
+    
+    // Inisialisasi awal
+    window.onload = () => { resetChat(); };
+  </script>
+</body>
+</html>
