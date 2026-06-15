@@ -93,8 +93,9 @@ app.post('/api/chat', async (req, res) => {
     }
 });
 
-// Ganti bagian app.listen di server.js menjadi:
-const PORT = process.env.PORT || 3000;
+const PORT = 3000;
 app.listen(PORT, () => {
-    console.log(`Server berjalan di port ${PORT}`);
+    console.log(`\n✅ SERVER AL-ALIM AI BERJALAN`);
+    console.log(`👉 Akses API di: http://localhost:${PORT}/api/chat`);
+    console.log(`Pastikan Anda sudah mengganti "MASUKKAN_API_KEY_ANDA_DI_SINI" di dalam file ini.\n`);
 });
